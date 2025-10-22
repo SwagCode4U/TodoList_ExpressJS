@@ -57,3 +57,25 @@ vanilla JavaScript implementation, showcasing how both approaches can achieve si
    ```bash
    git clone https://github.com/yourusername/TodoList_ExpressJS.git
    cd TodoList_ExpressJS
+
+=> Three Commands You need to remember while creating :
+=> Check that your package.json must look similar to this:
+
+  GNU nano 7.2                      package.json                               
+{
+  "name": "TodoList_ExpressJS",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
+
+* Run these following commands:
+   npm init -y
+   npm install express
+=> And then =>
+   npm start
