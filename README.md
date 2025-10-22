@@ -58,8 +58,8 @@ vanilla JavaScript implementation, showcasing how both approaches can achieve si
    git clone https://github.com/yourusername/TodoList_ExpressJS.git
    cd TodoList_ExpressJS
 
-=> Three Commands You need to remember while creating :
-=> Check that your package.json must look similar to this:
+** Three Commands You need to remember while creating :
+** Check that your package.json must look similar to this:
 
   GNU nano 7.2                      package.json                               
 {
@@ -77,5 +77,6 @@ vanilla JavaScript implementation, showcasing how both approaches can achieve si
 * Run these following commands:
    npm init -y
    npm install express
-=> And then =>
+  
+** And then :
    npm start
