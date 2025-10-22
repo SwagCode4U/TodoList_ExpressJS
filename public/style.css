@@ -1,0 +1,97 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #1e1e1e, #3b3b3b);
+    overflow: hidden;  /* Prevent scrolling */
+    position: relative;  /* For positioning stars */
+    color: #fff;  /* White text color */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;  /* Full viewport height */
+}
+
+#container {
+    background-color: rgba(68, 68, 68, 0.8);  /* Semi-transparent container */
+    border-radius: 8px;
+    padding: 20px;
+    width: 400px;  /* Fixed width of the container */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);  /* Shadow effect */
+    position: relative;  /* For positioning internal elements */
+}
+
+h1 {
+    text-align: center;  /* Centered heading */
+    color: #ffcc00;  /* Gold color for the heading */
+}
+
+input[type=text] {
+    width: 93%;  /* Reduced width of the input field */
+    padding: 10px;
+    margin: 10px 0;
+    border: none;  /* No border */
+    border-radius: 4px;  /* Rounded corners */
+}
+
+.task {
+    display: flex;  /* Flexbox for task layout */
+    flex-direction: column;  /* Stack text and buttons vertically */
+    padding: 10px;  /* Padding around each task */
+    border-bottom: 1px solid #666;  /* Bottom border for separation */
+}
+
+.done {
+    text-decoration: line-through;  /* Strikethrough for completed tasks */
+    color: #aaa;  /* Grey color for completed tasks */
+}
+
+.timestamp {
+    font-size: 0.8em;  /* Smaller font size for timestamps */
+    color: #bbb;  /* Light grey color for timestamps */
+    margin-top: 5px;  /* Margin above the timestamp */
+}
+
+.task-buttons {
+    display: flex;  /* Flexbox for button layout */
+    justify-content: space-between;  /* Space between buttons */
+    margin-top: 5px;  /* Margin above the buttons */
+}
+
+button {
+    background-color: #ffcc00;  /* Button color */
+    color: #333;  /* Text color for the button */
+    border: none;  /* No border */
+    padding: 10px;  /* Smaller padding for smaller buttons */
+    border-radius: 4px;  /* Rounded corners */
+    cursor: pointer;  /* Pointer cursor on hover */
+    width: 35%;  /* Width of the button */
+    font-weight: bold;  /* Bold text */
+    transition: background-color 0.3s ease;  /* Smooth transition */
+    display: block; /* Make the button a block element */
+    margin: 10px auto;  /* Center the button */
+}
+
+button:hover {
+    background-color: #e6b800;  /* Darker color on hover */
+}
+
+/* Star effect styles */
+.star {
+    position: absolute; 
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    width: 5px;
+    height: 5px;
+    pointer-events: none;  /* Prevent interaction */
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(100vh);
+    }
+}

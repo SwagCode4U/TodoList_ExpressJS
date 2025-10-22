@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express.js ToDo List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container">
+        <h1>Express.js ToDo List</h1>
+        <input type="text" id="taskInput" placeholder="Add a new task..." required>
+        <button id="addTaskButton">Add Task</button>
+        <div id="taskList"></div>
+    </div>
+
+    <script>
+    // Function to fetch tasks and render them
+    async function fetchTasks() {
+        const response = await fetch('/tasks');
+        const tasks = await response.json();
+        renderTasks(tasks);
+    }
+
+    // Function to render tasks in the DOM
+    function renderTasks(tasks) {
+        const taskList = document.getElementById('taskList');
+        taskList.innerHTML = '';  // Clear the current list
+        tasks.forEach((task, index) => {
+            const taskElement = document.createElement('div');
+            taskElement.className = 'task';
+            taskElement.innerHTML = `
+                <span class="${task.done ? 'done' : ''}">${task.text}</span>
+                <div class="task-buttons">
+                    <button onclick="completeTask(${index})">✅ Done</button>
+                    <button onclick="deleteTask(${index})">❌ Delete</button>
+                </div>
+                <div class="timestamp">${task.timestamp}</div>
+            `;
+            taskList.appendChild(taskElement);
+        });
+    }
+
+    // Function to add a new task
+    async function addTask() {
+        const taskInput = document.getElementById('taskInput');
+        const taskText = taskInput.value.trim();
+        if (taskText) {
+            await fetch('/tasks', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: taskText }),
+            });
+            taskInput.value = '';  // Clear the input field
+            fetchTasks();  // Refresh the task list
+        }
+    }
+
+    // Function to complete a task
+    async function completeTask(index) {
+        await fetch(`/tasks/${index}/complete`, { method: 'PATCH' });
+        fetchTasks();  // Refresh the task list
+    }
+
+    // Function to delete a task
+    async function deleteTask(index) {
+        await fetch(`/tasks/${index}`, { method: 'DELETE' });
+        fetchTasks();  // Refresh the task list
+    }
+
+    // Function to create falling stars
+    document.addEventListener('mousemove', function(event) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = `${event.clientX}px`;
+        star.style.top = `${event.clientY}px`;
+        document.body.appendChild(star);
+
+        // Animate the star
+        const duration = Math.random() * 1 + 0.5; // Random duration between 0.5s to 1.5s
+        star.style.animationDuration = `${duration}s`;
+        
+        // Remove the star after animation
+        setTimeout(() => {
+            star.remove();
+        }, duration * 1000);
+    });
+
+    // Event listener for the Add Task button
+    document.getElementById('addTaskButton').addEventListener('click', addTask);
+
+    // Event listener for the Enter key
+    document.getElementById('taskInput').addEventListener('keydown', function(event) {
+        if (event.key === 'Enter') {
+            addTask();  // Call addTask function when Enter is pressed
+        }
+    });
+
+    // Initial fetch of tasks
+    fetchTasks();
+    </script>
+</body>
+</html>
