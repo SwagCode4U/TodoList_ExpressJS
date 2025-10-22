@@ -62,6 +62,7 @@ vanilla JavaScript implementation, showcasing how both approaches can achieve si
 ** Check that your package.json must look similar to this:
 
   GNU nano 7.2                      package.json                               
+
 {
   "name": "TodoList_ExpressJS",
   "version": "1.0.0",
